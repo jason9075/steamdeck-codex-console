@@ -1,0 +1,11 @@
+{
+  "name": "Codex Controls",
+  "author": "Steam Deck Computer Use MCP",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["codex", "voice", "session"],
+    "description": "Control voice and conversations in the Steam library Codex shortcut.",
+    "image": ""
+  }
+}
