@@ -1,6 +1,6 @@
 # Steam Deck Codex Console
 
-Run the Codex CLI in fullscreen Konsole on SteamOS and control it from Decky's Quick Access panel. The **Codex Controls** panel includes voice and session actions. **Show session status** runs Codex's `/status` and leaves the output in the terminal.
+Run the Codex CLI in fullscreen Konsole on SteamOS and control it from Decky's Quick Access panel. The **Codex Controls** panel includes voice and session actions. **Status** runs Codex's `/status` and leaves the output in the terminal.
 
 ## Set up
 
@@ -20,6 +20,8 @@ In Decky Developer Mode, install `decky/codex-voice/out/codex-controls.zip`. In 
 
 ## Show status
 
-Open **Quick Access → Decky → Codex Controls → Session → Show session status** and close Quick Access to see the output. Session buttons require one bridged Codex terminal, voice off, and an empty prompt. Voice controls depend on voice support in your Codex CLI. The terminal bridge and Decky backend use a local Unix socket; session status stays in Codex's terminal.
+Open **Quick Access → Decky → Codex Controls → Session → Status** and close Quick Access to see the output. Session buttons require one bridged Codex terminal, voice off, and an empty prompt. Voice controls depend on voice support in your Codex CLI. The terminal bridge and Decky backend use a local Unix socket; session status stays in Codex's terminal.
+
+Choose **Session → Resume** to open the `/resume` picker. Close Quick Access and select a saved conversation in Codex.
 
 After updating the plugin or bridge, reopen the Codex shortcut once the current session is ready to close.

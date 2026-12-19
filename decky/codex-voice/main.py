@@ -45,7 +45,7 @@ def control(command):
     session_ready = len(sessions) == 1 and sessions[0][0].get("session_ready", False)
     if command == "status":
         return {"state": state, "session_ready": session_ready}
-    if command in {"new", "clear", "compact", "model", "session-status"}:
+    if command in {"new", "clear", "compact", "model", "resume", "session-status"}:
         if not session_ready:
             return {"state": state, "accepted": False}
         path = sessions[0][1]

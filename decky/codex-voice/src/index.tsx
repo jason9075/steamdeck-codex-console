@@ -20,11 +20,12 @@ const states = {
 type VoiceState = keyof typeof states;
 type Status = { state: VoiceState; accepted?: boolean; session_ready?: boolean };
 const sessionActions = [
-  ["session-status", "Show session status"],
-  ["model", "Switch model"],
-  ["new", "New chat"],
-  ["clear", "Clear screen and start a new chat"],
-  ["compact", "Compact conversation"],
+  ["resume", "Resume"],
+  ["new", "New"],
+  ["session-status", "Status"],
+  ["model", "Model"],
+  ["compact", "Compact"],
+  ["clear", "Clear"],
 ] as const;
 type SessionCommand = typeof sessionActions[number][0];
 const status = callable<[], Status>("voice_status");
@@ -90,7 +91,9 @@ function Content() {
           : states[result.state];
         toaster.toast({ title, body });
       } else if (sessionAction === "session-status") {
-        toaster.toast({ title, body: "Close Quick Access to see the session status in Codex" });
+        toaster.toast({ title, body: "Close Quick Access to view status" });
+      } else if (sessionAction === "resume") {
+        toaster.toast({ title, body: "Close Quick Access to choose a chat" });
       }
     } catch {
       revision++;

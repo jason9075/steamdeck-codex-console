@@ -21,7 +21,7 @@ except ModuleNotFoundError:
 
 COMPOSER = b"Ask Codex to do anything"
 F8 = b"\x1b[19~"
-SESSION_COMMANDS = {b"new", b"clear", b"compact", b"model", b"session-status"}
+SESSION_COMMANDS = {b"new", b"clear", b"compact", b"model", b"resume", b"session-status"}
 ANSI_CSI = re.compile(rb"\x1b\[[0-?]*[ -/]*[@-~]")
 VOICE_STRIP = re.compile(r"^\s*voice\s*[●○•⠀-⣿]?\s*(connecting|listening|muted|speaking|heard)\b", re.M)
 
