@@ -1,6 +1,12 @@
 {
   "name": "decky-codex-voice",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "description": "Control voice and conversations in the Steam library Codex shortcut.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jason9075/steamdeck-codex-console.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {
