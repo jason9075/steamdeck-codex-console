@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: decky/codex-voice
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: decky/codex-voice/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: python3 -m py_compile main.py ../../scripts/codex-voice.py
+      - run: npm run package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: codex-controls
+          path: decky/codex-voice/out/codex-controls.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches package.json
+        run: |
+          version=$(jq -r .version decky/codex-voice/package.json)
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: codex-controls
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" codex-controls.zip \
+            --verify-tag --title "Codex Controls ${GITHUB_REF_NAME#v}" --generate-notes
