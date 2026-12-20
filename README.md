@@ -49,6 +49,17 @@ Choose **Session → Resume** to open the `/resume` picker. Close Quick Access a
 
 After updating the plugin or bridge, reopen the Codex shortcut once the current session is ready to close.
 
+## Release
+
+GitHub Actions builds the plugin on every pull request and push to `main`. To publish a release, bump `version` in `decky/codex-voice/package.json`, merge it, then push a matching tag:
+
+```sh
+git tag v0.4.0
+git push origin v0.4.0
+```
+
+The workflow checks that the tag matches the version, builds `codex-controls.zip` and publishes the GitHub release.
+
 ## Compatibility
 
 The bridge reads Codex's terminal screen and uses its voice shortcut (F8). A Codex CLI update that changes the prompt text or the voice status line can break the controls until the bridge is updated.
